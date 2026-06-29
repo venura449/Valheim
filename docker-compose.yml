@@ -1,0 +1,16 @@
+services:
+  valheim:
+    image: lloesche/valheim-server
+    container_name: valheim
+    ports:
+      - "2456-2458:2456-2458/udp"
+    environment:
+      - SERVER_NAME=freyrloch's server
+      - SERVER_PASS=121212
+      - WORLD_NAME=apegama
+      - TZ=Asia/Colombo
+      - SERVER_ARGS=-crossplay -modifier Portals casual -setkey nobuildcost
+    volumes:
+      - ./config:/config
+      - ./data:/opt/data
+    restart: unless-stopped
